@@ -1,14 +1,23 @@
 package br.com.f1data.F1_DeepDive;
 
+import br.com.f1data.F1_DeepDive.domain.Constructor;
+import br.com.f1data.F1_DeepDive.domain.Ranking;
+import br.com.f1data.F1_DeepDive.dto.ConstructorDto;
 import br.com.f1data.F1_DeepDive.dto.DriverStandingsDto;
 import br.com.f1data.F1_DeepDive.dto.ResponseF1Dto;
+import br.com.f1data.F1_DeepDive.mapper.ConstructorMapper;
+import br.com.f1data.F1_DeepDive.mapper.DriverMapper;
+import br.com.f1data.F1_DeepDive.mapper.RankingMapper;
 import br.com.f1data.F1_DeepDive.service.ConsumoApi;
 import br.com.f1data.F1_DeepDive.service.ConverteDados;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import br.com.f1data.F1_DeepDive.domain.Driver;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @SpringBootApplication
 public class F1DeepDiveApplication implements CommandLineRunner {
@@ -37,8 +46,34 @@ public class F1DeepDiveApplication implements CommandLineRunner {
 				.standingsLists().get(0)
 				.driverStandings();
 
-		System.out.println("Total de Pilotos: " + totalPilotos + " Temporada: " + temporadaAtual);
-		listaPilotos.forEach(p -> System.out.println(p.driver().givenName() + " " + p.driver().familyName() + " - " + p.points() + " pontos"));
+
+		List<Ranking> rankings = new ArrayList();
+
+		for (DriverStandingsDto d : listaPilotos) {
+			RankingMapper mapper = new RankingMapper();
+			Ranking driver = mapper.toDomain(d);
+			rankings.add(driver);
+		}
+
+		List<Ranking> top3 = rankings.stream().limit(3).toList();
+		top3.forEach(System.out::println);
+
+		List<ConstructorDto> listaConstrutores = response.mrData()
+				.standingsTable()
+				.standingsLists().get(0)
+				.driverStandings().stream()
+				.flatMap(ds -> ds.constructor().stream()).distinct().toList();
+
+		List<Constructor> constructors = new ArrayList();
+
+		for (ConstructorDto c : listaConstrutores) {
+			ConstructorMapper mapper = new ConstructorMapper();
+			Constructor constructor = mapper.toDomain(c);
+			constructors.add(constructor);
+		}
+
+		constructors.forEach(System.out::println);
+
 
 		}
 	}
