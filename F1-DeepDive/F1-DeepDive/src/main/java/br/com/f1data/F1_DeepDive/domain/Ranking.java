@@ -7,6 +7,10 @@ public class Ranking {
     private Driver driver;
     private Constructor constructor;
 
+    public Ranking() {
+
+    }
+
     public Ranking(Integer points, Integer wins, Integer position, Driver driver, Constructor constructor){
         this.points = points;
         this.wins = wins;
@@ -57,6 +61,6 @@ public class Ranking {
 
     @Override
     public String toString() {
-        return driver.getName() + " | " + wins + " vitorias " + points + " pontos" + " | " + "Equipe: " + constructor.getName();
+        return position + "º " + driver.getName() + " | " + wins + " vitorias | " + points + " pontos | " + "Equipe: " + constructor.getName();
     }
 }
