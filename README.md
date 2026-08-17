@@ -10,7 +10,7 @@ Aplicação backend desenvolvida em **Java** e **Spring Boot** focada no consumo
 
 ## 📌 Funcionalidades Atuais
 - Consumo de API REST com tratamento de respostas aninhadas.
-- Mapeamento flexível de JSON para **Java Records** (DTOs).
+- Mapeamento de JSON para **Java Records** (DTOs).
 - Prevenção de falhas e flexibilidade de tipagem com `@JsonAlias` e `@JsonIgnoreProperties`.
 
 ## 🚀 Próximos Passos
