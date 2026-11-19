@@ -12,13 +12,13 @@ public class RankingMapper {
     private ConstructorMapper cmapper = new ConstructorMapper();
 
     public Ranking toDomain(DriverStandingsDto dto){
-        Driver driver = dmapper.toDomain(dto);
+        Driver driver = dmapper.toDomain(dto.driver());
         Constructor constructor = cmapper.toDomain(dto.constructor().get(0));
 
         return new Ranking(dto.points(), dto.wins(), dto.position(),driver, constructor);
     }
 
-    public List<Ranking> rankingList (List<DriverStandingsDto> listaPilotos) {
+    public List<Ranking> toDomainList (List<DriverStandingsDto> listaPilotos) {
         RankingMapper mapper = new RankingMapper();
         return listaPilotos.stream()
                 .map(p -> mapper.toDomain(p))

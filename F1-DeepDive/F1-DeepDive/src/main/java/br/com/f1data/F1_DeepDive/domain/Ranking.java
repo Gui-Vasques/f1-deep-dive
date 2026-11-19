@@ -1,7 +1,9 @@
 package br.com.f1data.F1_DeepDive.domain;
 
+import java.math.BigDecimal;
+
 public class Ranking {
-    private Integer points;
+    private BigDecimal points;
     private Integer wins;
     private Integer position;
     private Driver driver;
@@ -11,7 +13,7 @@ public class Ranking {
 
     }
 
-    public Ranking(Integer points, Integer wins, Integer position, Driver driver, Constructor constructor){
+    public Ranking(BigDecimal points, Integer wins, Integer position, Driver driver, Constructor constructor){
         this.points = points;
         this.wins = wins;
         this.position = position;
@@ -19,11 +21,11 @@ public class Ranking {
         this.constructor = constructor;
     }
 
-    public Integer getPoints() {
+    public BigDecimal getPoints() {
         return points;
     }
 
-    public void setPoints(Integer points) {
+    public void setPoints(BigDecimal points) {
         this.points = points;
     }
 

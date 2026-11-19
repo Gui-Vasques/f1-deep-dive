@@ -1,28 +1,60 @@
 package br.com.f1data.F1_DeepDive.domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Championship {
-    Integer season;
-    List<Ranking> rankings = new ArrayList<>();
+    private Integer season;
+    private List<Ranking> rankings = new ArrayList<>();
+    private List<Race> races = new ArrayList<>();
 
-    public Championship (Integer season, List<Ranking> rankings) {
+    public Championship (Integer season, List<Ranking> rankings, List<Race> races) {
         this.season = season;
         this.rankings = rankings;
+        this.races = races;
     }
 
-    public void exibirRanking (){
+    public void exibirRanking() {
         System.out.println("Temporada: " + season);
         rankings.forEach(System.out::println);
+        races.forEach(System.out::println);
     }
 
-    public void top3Ranking () {
-        var top3 = rankings.stream()
+    public List<Ranking> top3Ranking () {
+        return rankings.stream()
                 .limit(3)
                 .toList();
-        System.out.println("Lista Top 3 Pilotos:");
-        System.out.println();
-        top3.forEach(System.out::println);
+    }
+
+    public List<Ranking> exibirPiloto(String nome) {
+        return rankings.stream()
+                        .filter(r -> r.getDriver().getName().toLowerCase().contains(nome.toLowerCase()))
+                        .toList();
+    }
+
+    public List<Ranking> compararPilotos(String nome1, String nome2) {
+        return rankings.stream()
+                .filter(r -> r.getDriver().getName().toLowerCase().contains(nome1.toLowerCase())
+                        || r.getDriver().getName().toLowerCase().contains(nome2.toLowerCase()))
+                .toList();
+    }
+
+    public Integer getSeason() {
+        return season;
+    }
+
+    public void setSeason(Integer season) {
+        this.season = season;
+    }
+
+    public List<Ranking> getRankings() {
+        return rankings;
+    }
+
+    public void setRankings(List<Ranking> rankings) {
+        this.rankings = rankings;
     }
 }

@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record MRDataDto(
         @JsonAlias("total") Integer total,
-        @JsonAlias("StandingsTable") StandingsTableDto standingsTable
+        @JsonAlias("limit") Integer limit,
+        @JsonAlias("offset") Integer offset,
+        @JsonAlias("StandingsTable") StandingsTableDto standingsTable,
+        @JsonAlias("RaceTable") RaceTableDto raceTable
 ) {
 }
