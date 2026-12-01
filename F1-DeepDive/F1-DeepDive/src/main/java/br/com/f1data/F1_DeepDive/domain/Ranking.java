@@ -1,12 +1,34 @@
 package br.com.f1data.F1_DeepDive.domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Column;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "driver_rankings")
 public class Ranking {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private BigDecimal points;
     private Integer wins;
+    @Column(name = "finish_position")
     private Integer position;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "driver_id", nullable = false)
     private Driver driver;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "constructor_id", nullable = false)
     private Constructor constructor;
 
     public Ranking() {
@@ -19,6 +41,10 @@ public class Ranking {
         this.position = position;
         this.driver = driver;
         this.constructor = constructor;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public BigDecimal getPoints() {

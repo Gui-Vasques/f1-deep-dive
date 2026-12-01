@@ -1,20 +1,36 @@
 package br.com.f1data.F1_DeepDive.domain;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "championships")
 public class Championship {
+    @Id
     private Integer season;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "championship_season")
     private List<Ranking> rankings = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "championship_season")
     private List<Race> races = new ArrayList<>();
+
+    protected Championship() {
+    }
 
     public Championship (Integer season, List<Ranking> rankings, List<Race> races) {
         this.season = season;
-        this.rankings = rankings;
-        this.races = races;
+        this.rankings = new ArrayList<>(rankings);
+        this.races = new ArrayList<>(races);
     }
 
     public void exibirRanking() {
@@ -55,6 +71,14 @@ public class Championship {
     }
 
     public void setRankings(List<Ranking> rankings) {
-        this.rankings = rankings;
+        this.rankings = new ArrayList<>(rankings);
+    }
+
+    public List<Race> getRaces() {
+        return races;
+    }
+
+    public void setRaces(List<Race> races) {
+        this.races = new ArrayList<>(races);
     }
 }

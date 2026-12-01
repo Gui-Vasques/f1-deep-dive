@@ -3,16 +3,16 @@ package br.com.f1data.F1_DeepDive.principal;
 import br.com.f1data.F1_DeepDive.domain.Championship;
 import br.com.f1data.F1_DeepDive.domain.Race;
 import br.com.f1data.F1_DeepDive.domain.Ranking;
-import br.com.f1data.F1_DeepDive.domain.Result;
 import br.com.f1data.F1_DeepDive.dto.DriverStandingsDto;
 import br.com.f1data.F1_DeepDive.dto.RacesDto;
 import br.com.f1data.F1_DeepDive.dto.ResponseF1Dto;
 import br.com.f1data.F1_DeepDive.dto.ResultsDto;
 import br.com.f1data.F1_DeepDive.mapper.RaceMapper;
 import br.com.f1data.F1_DeepDive.mapper.RankingMapper;
-import br.com.f1data.F1_DeepDive.mapper.ResultMapper;
+import br.com.f1data.F1_DeepDive.service.ChampionshipPersistenceService;
 import br.com.f1data.F1_DeepDive.service.ConsumoApi;
 import br.com.f1data.F1_DeepDive.service.ConverteDados;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -20,10 +20,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+@Component
 public class Principal {
     private Scanner scanner = new Scanner(System.in);
     private ConsumoApi consumoApi = new ConsumoApi();
     private ConverteDados converteDados = new ConverteDados();
+    private final ChampionshipPersistenceService championshipPersistenceService;
+
+    public Principal(ChampionshipPersistenceService championshipPersistenceService) {
+        this.championshipPersistenceService = championshipPersistenceService;
+    }
 
     private final String URL_BASE = "https://api.jolpi.ca/ergast/f1/";
 
@@ -36,7 +42,6 @@ public class Principal {
     public void classificacao() {
         System.out.println("Qual o ano da classificação?");
         var ano = scanner.nextLine();
-        System.out.println();
 
         List<DriverStandingsDto> listaPilotos = obterClassificacaoCompleta(ano);
         List<RacesDto> racesDto = obterResultadosCompletos(ano);
@@ -48,6 +53,8 @@ public class Principal {
         List<Race> races = raceMapper.toDomainList(racesDto);
 
         Championship championship = new Championship(Integer.valueOf(ano), rankings, races);
+        championshipPersistenceService.salvar(championship);
+        System.out.println("Temporada salva no banco de dados.");
         championship.exibirRanking();
     }
 

@@ -1,12 +1,26 @@
 package br.com.f1data.F1_DeepDive.domain;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Entity
+@Table(name = "races")
 public class Race {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private static final DateTimeFormatter DATE_TIME_FORMATTER =
             DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm");
 
@@ -20,8 +34,11 @@ public class Race {
     private LocalDateTime dateTimeSp;
     private LocalDateTime dateTimeTp;
     private LocalDateTime dateTimeQualy;
+    @OneToMany(mappedBy = "race", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> results = new ArrayList<>();
 
+    protected Race() {
+    }
 
     public Race(Integer season, String name, Integer number, String locality, String country, LocalDateTime dateTimeRace, LocalDateTime dateTimeFp, LocalDateTime dateTimeSp, LocalDateTime dateTimeTp, LocalDateTime dateTimeQualy, List<Result> results) {
         this.season = season;
@@ -34,7 +51,25 @@ public class Race {
         this.dateTimeSp = dateTimeSp;
         this.dateTimeTp = dateTimeTp;
         this.dateTimeQualy = dateTimeQualy;
-        this.results = results;
+        this.results = new ArrayList<>(results);
+        this.results.forEach(result -> result.setRace(this));
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Integer getSeason() {
+        return season;
+    }
+
+    public List<Result> getResults() {
+        return results;
+    }
+
+    public void setResults(List<Result> results) {
+        this.results = new ArrayList<>(results);
+        this.results.forEach(result -> result.setRace(this));
     }
 
     public String getName() {
